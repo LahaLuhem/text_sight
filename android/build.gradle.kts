@@ -116,7 +116,7 @@ dependencies {
     // ResolvableFuture, a ListenableFuture the Await.kt tests can settle by hand.
     testImplementation("androidx.concurrent:concurrent-futures:1.1.0")
     // Also the jar testOptions loads as the Java agent.
-    testImplementation("org.mockito:mockito-core:5.24.0")
+    testImplementation("org.mockito:mockito-core:5.25.0")
     // Real android.graphics types on the JVM, so the geometry tests use them as they are.
     testImplementation("org.robolectric:robolectric:4.18.1")
     // Kotlin-friendly mock/whenever, for ML Kit's Text graph and the camera's image planes.
