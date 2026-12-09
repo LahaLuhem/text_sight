@@ -21,23 +21,18 @@ class const PlatformChip({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => PlatformWidget(
-    materialBuilder: (_) =>
-        Chip(avatar: avatar, label: label, backgroundColor: backgroundColor, side: side),
-    cupertinoBuilder: (_) {
-      final side = this.side;
-
-      return DecoratedBox(
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          borderRadius: const .all(.circular(20)),
-          border: side == null ? null : Border.fromBorderSide(side),
-        ),
-        child: Padding(
-          padding: const .symmetric(horizontal: 8, vertical: 4),
-          child: Row(mainAxisSize: .min, spacing: 8, children: [?avatar, label]),
-        ),
-      );
-    },
-  );
+  Widget build(BuildContext context) => switch (designLanguage) {
+    .material => Chip(avatar: avatar, label: label, backgroundColor: backgroundColor, side: side),
+    .cupertino => DecoratedBox(
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: const .all(.circular(20)),
+        border: side == null ? null : Border.fromBorderSide(side!),
+      ),
+      child: Padding(
+        padding: const .symmetric(horizontal: 8, vertical: 4),
+        child: Row(mainAxisSize: .min, spacing: 8, children: [?avatar, label]),
+      ),
+    ),
+  };
 }

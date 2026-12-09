@@ -23,9 +23,9 @@ class const PlatformCard({
   static const _cupertinoRadius = BorderRadius.all(Radius.circular(12));
 
   @override
-  Widget build(BuildContext context) => PlatformWidget(
-    materialBuilder: (_) => Card(margin: margin, clipBehavior: .antiAlias, child: child),
-    cupertinoBuilder: (context) => Container(
+  Widget build(BuildContext context) => switch (designLanguage) {
+    .material => Card(margin: margin, clipBehavior: .antiAlias, child: child),
+    .cupertino => Container(
       margin: margin ?? _defaultMargin,
       clipBehavior: .antiAlias,
       decoration: BoxDecoration(
@@ -34,5 +34,5 @@ class const PlatformCard({
       ),
       child: child,
     ),
-  );
+  };
 }

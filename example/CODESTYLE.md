@@ -245,12 +245,11 @@ iOS-only (Android's Material `Scaffold` masks them):
 - **Pass `useSafeArea: true` to every `PlatformScaffold`.** On iOS the scaffold is a
   `CupertinoPageScaffold`, which lets the body sit *behind* the translucent nav bar.
   Without it, the top of a scrolling body hides under the bar.
-- **Plug missing widgets under [`platform/`](lib/features/core/widgets/platform/), one
-  per file, built on `PlatformWidget`.** `platform_adaptive_widgets` ships no
-  `PlatformCard` / `PlatformChip` (Cupertino has no native equivalent), and a bare
-  Material `Chip` throws "No Material widget found" under `CupertinoPageScaffold`. Build
-  the stand-in with the public `PlatformWidget(materialBuilder:, cupertinoBuilder:)`
-  escape hatch. These are temporary, and they move into the base library later.
+- **Plug missing widgets under [`platform/`](lib/features/core/widgets/platform/), one per file,
+  built on `PlatformWidgetBase`.** `platform_adaptive_widgets` ships no `PlatformCard` /
+  `PlatformChip` (Cupertino has no native equivalent), and a bare Material `Chip` throws "No
+  Material widget found" under `CupertinoPageScaffold`. Build the stand-in with the public
+  `PlatformWidgetBase` escape hatch. These are temporary, and they move into the base library later.
 - **Keep `cupertino_icons` in `dependencies`.** The iOS nav bar's back chevron is a
   `CupertinoIcons` glyph. Without that font bundled it renders as tofu.
   `uses-material-design: true` only covers the Material icon font.
