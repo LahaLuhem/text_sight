@@ -1,10 +1,15 @@
 # Codec round-trip: state of performance
 
-Per-frame **decode** CPU and **wire size** of the recognition-results transport, by candidate encoding. Decode is what runs on the Dart UI isolate per delivered frame. `map_std` is today's wire and the baseline.
+Per-frame **decode** CPU and **wire size** of the recognition-results transport, by candidate
+encoding. Decode is what runs on the Dart UI isolate per delivered frame. `map_std` is today's wire
+and the baseline.
 
-> **Scope.** Pure-Dart codec cost only, *not* native encode, real-device frame latency, or ML inference (which dominates end-to-end). These numbers bound the upside of a transport change. They are not an end-to-end speedup.
+> **Scope.** Pure-Dart codec cost only, *not* native encode, real-device frame latency, or ML
+> inference (which dominates end-to-end). These numbers bound the upside of a transport change. They
+> are not an end-to-end speedup.
 
-Captured: SDK `3.13.2` · package `0.2.2` · git `bf2d478` · N=3 · 2026-09-06T13:36:13.693791Z. Measured on Android, so your hardware will differ.
+Captured: SDK `3.13.2` · package `0.2.2` · git `bf2d478` · N=3 · 2026-09-06T13:36:13.693791Z.
+Measured on Android, so your hardware will differ.
 
 ## Realistic profiles
 
@@ -31,7 +36,8 @@ Captured: SDK `3.13.2` · package `0.2.2` · git `bf2d478` · N=3 · 2026-09-06T
 | dense | `packed_f32` | 13.62 | 5963 | -90% | -64% |
 | dense | `packed_f64` | 13.12 | 8511 | -90% | -48% |
 
-Worst case measured: a `dense` 127-line frame on `map_std` decodes in 130.1 µs, which is 0.78% of a 60 fps frame.
+Worst case measured: a `dense` 127-line frame on `map_std` decodes in 130.1 µs, which is 0.78% of a
+60 fps frame.
 
 ## Charts
 

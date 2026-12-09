@@ -1,19 +1,29 @@
 # Live recognition throughput
 
-What the live path *sustains*, per recognition level, on the whole frame and through the README's strip. Windows where the phone was boosting or stalling are left out, so this is the rate an app actually holds.
+What the live path *sustains*, per recognition level, on the whole frame and through the README's
+strip. Windows where the phone was boosting or stalling are left out, so this is the rate an app
+actually holds.
 
-> **Scope.** Recognized frames per second over a fixed window, and the gap between them. Under the single-in-flight backpressure that gap is roughly one recognition. Directional only: the numbers depend entirely on what the camera was pointed at, so keep the scene fixed when comparing runs.
+> **Scope.** Recognized frames per second over a fixed window, and the gap between them. Under the
+> single-in-flight backpressure that gap is roughly one recognition. Directional only: the numbers
+> depend entirely on what the camera was pointed at, so keep the scene fixed when comparing runs.
 
-Captured (Android): SDK `3.14.0` · package `1.0.0` · git `a0df75d` · N=3 · 2026-11-17T14:21:06.066677Z
-Captured (iOS): SDK `3.14.0` · package `1.0.0` · git `a0df75d` · N=3 · 2026-11-17T14:21:26.373803Z
+Captured (Android): SDK `3.14.0` · package `1.0.0` · git `a0df75d` · N=3 ·
+2026-11-17T14:21:06.066677Z Captured (iOS): SDK `3.14.0` · package `1.0.0` · git `a0df75d` · N=3 ·
+2026-11-17T14:21:26.373803Z
 
 Measured on iOS and Android, so your hardware will differ.
 
-- Only *recognized* frames are visible from Dart, so the drop ratio (camera frames delivered versus recognized) is not here. That needs native counters.
-- A gap at the camera's frame interval (about 33 ms at 30 fps) means recognition is keeping up and the camera is the limit, not the recognizer.
+- Only *recognized* frames are visible from Dart, so the drop ratio (camera frames delivered versus
+  recognized) is not here. That needs native counters.
+- A gap at the camera's frame interval (about 33 ms at 30 fps) means recognition is keeping up and
+  the camera is the limit, not the recognizer.
 - `level` is a no-op on Android, so its rows should match, the strip ones among themselves.
-- **Your users will see better than this at first.** A cold phone boosts hard, so a short scan runs faster than a long one. The run burns the device in before measuring and keeps only the windows near the run's median rate, so this is the sustained floor, not the opening peak.
-- **lines** is the median per capture. Zero means nothing readable was in frame, which makes the throughput number meaningless as a recognition measure.
+- **Your users will see better than this at first.** A cold phone boosts hard, so a short scan runs
+  faster than a long one. The run burns the device in before measuring and keeps only the windows
+  near the run's median rate, so this is the sustained floor, not the opening peak.
+- **lines** is the median per capture. Zero means nothing readable was in frame, which makes the
+  throughput number meaningless as a recognition measure.
 
 | Platform | Level | Sustained cap/s | Gap p50 (ms) | Gap p95 (ms) | Lines | Window (s) |
 |---|---|--:|--:|--:|--:|--:|

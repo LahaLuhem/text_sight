@@ -2,16 +2,21 @@
 
 How long `TextSight.recognizeImage` takes on real hardware, by page profile and recognition level.
 
-> **Scope.** One-shot API latency as an app sees it: image decode, ML inference, the native encode and the channel hop, all inside one number. Inference dominates, but this does not isolate it. Live-camera throughput is a different measurement and not covered here.
+> **Scope.** One-shot API latency as an app sees it: image decode, ML inference, the native encode
+> and the channel hop, all inside one number. Inference dominates, but this does not isolate it.
+> Live-camera throughput is a different measurement and not covered here.
 
-Captured (Android): SDK `3.13.3` · package `0.2.2` · git `384ea54` · N=3 · 2026-09-15T10:09:01.038441Z
-Captured (iOS): SDK `3.13.3` · package `0.2.2` · git `384ea54` · N=3 · 2026-09-15T10:09:59.609336Z
+Captured (Android): SDK `3.13.3` · package `0.2.2` · git `384ea54` · N=3 ·
+2026-09-15T10:09:01.038441Z Captured (iOS): SDK `3.13.3` · package `0.2.2` · git `384ea54` · N=3 ·
+2026-09-15T10:09:59.609336Z
 
 Measured on iOS and Android, so your hardware will differ.
 
 - `level` is a no-op on Android, so its two rows should land on top of each other.
-- Read **lines** beside the latency. A level that recognizes nothing returns fast, which would otherwise look like a win.
-- Pages are rendered on-device at a fixed size, so decode cost is constant across profiles and the differences come from text density.
+- Read **lines** beside the latency. A level that recognizes nothing returns fast, which would
+  otherwise look like a win.
+- Pages are rendered on-device at a fixed size, so decode cost is constant across profiles and the
+  differences come from text density.
 
 ## iOS (Apple Vision)
 
