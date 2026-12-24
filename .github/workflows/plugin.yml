@@ -192,15 +192,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - env:
-          RESULTS: >-
-            changes=${{ needs.changes.result }}
-            detekt=${{ needs.detekt.result }}
-            kotlin-tests=${{ needs.kotlin-tests.result }}
-            ios-build=${{ needs.ios-build.result }}
-            ios-tests=${{ needs.ios-tests.result }}
-            bench-app=${{ needs.bench-app.result }}
-        run: echo "$RESULTS"
-      # A job skipped by its own `if` counts as a pass. Failed or cancelled doesn't.
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      - uses: LahaLuhem/dartender/actions/gate@main
+        with:
+          needs: ${{ toJSON(needs) }}
