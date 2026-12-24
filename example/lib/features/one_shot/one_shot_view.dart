@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:pmvvm/mvvm_builder.widget.dart';
 
 import '/features/core/data/constants/core_constants.dart';
@@ -39,7 +38,7 @@ class const OneShotView({super.key}) extends StatelessWidget {
               Expanded(
                 child: AsyncIconActionButton(
                   onPressed: viewModel.onRecognizeBytesPressed,
-                  idleIcon: PlatformIcons.photo,
+                  idleIconData: PlatformIcons.photo,
                   idleLabel: 'From bytes',
                   busyLabel: 'Reading…',
                 ),
@@ -47,7 +46,7 @@ class const OneShotView({super.key}) extends StatelessWidget {
               Expanded(
                 child: AsyncIconActionButton(
                   onPressed: viewModel.onRecognizePathPressed,
-                  idleIcon: PlatformIcons.folderOpen,
+                  idleIconData: PlatformIcons.folder,
                   idleLabel: 'From file',
                   busyLabel: 'Reading…',
                 ),

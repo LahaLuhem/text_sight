@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:pmvvm/mvvm_builder.widget.dart';
 import 'package:text_sight/text_sight.dart';
 
@@ -37,7 +36,7 @@ class const PlaygroundView({super.key}) extends StatelessWidget {
           const Gap(16),
           AsyncIconActionButton(
             onPressed: viewModel.onRecognizePressed,
-            idleIcon: PlatformIcons.wand,
+            idleIconData: PlatformIcons.magicWand,
             idleLabel: 'Recognize',
             busyLabel: 'Recognizing…',
           ),
