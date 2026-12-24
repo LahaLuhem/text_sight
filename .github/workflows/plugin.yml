@@ -41,6 +41,7 @@ jobs:
               - 'example/ios/**'
               - &both
                 - '.github/workflows/plugin.yml'
+                - '.fvmrc'
                 - 'pubspec.yaml'
                 - 'example/pubspec.yaml'
                 - 'example/pubspec.lock'
