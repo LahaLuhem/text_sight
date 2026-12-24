@@ -22,8 +22,10 @@ dependencies:
   # All pure Dart and Flutter, so nothing here links a native ML or camera library and the iOS
   # no-bundling check still holds.
   pmvvm: ^4.0.1
-  platform_adaptive_widgets: ^3.3.0
-  platform_icons: ^0.1.1
+  platform_adaptive_widgets:
+    git:
+      url: https://github.com/LahaLuhem/platform_adaptive_widgets.git
+      ref: "6f36995e376fce6c05796dcba875282f7058b15c"
   material_ui: ^1.14.0
   gap: ^3.1.0
   tap_debouncer: ^2.2.0

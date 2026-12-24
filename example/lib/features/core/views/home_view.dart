@@ -1,8 +1,6 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show Icons, MaterialPageRoute, Navigator;
+import 'package:material_ui/material_ui.dart' show MaterialPageRoute, Navigator;
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:pmvvm/mvvm_builder.widget.dart';
 
 import '/features/about/about_view.dart';
@@ -24,7 +22,7 @@ class const HomeView({super.key}) extends StatelessWidget {
         padding: const .symmetric(vertical: 8),
         children: [
           _DemoTile(
-            icon: const PlatformIcon(PlatformIcons.camera),
+            icon: Icon(PlatformIcons.camera),
             title: 'Live scanner',
             description:
                 'Real-time camera OCR with a confidence-coloured overlay, torch, and a '
@@ -32,7 +30,7 @@ class const HomeView({super.key}) extends StatelessWidget {
             pageBuilder: (_) => const LiveScannerView(),
           ),
           _DemoTile(
-            icon: const PlatformIcon(PlatformIcons.photo),
+            icon: Icon(PlatformIcons.photo),
             title: 'One-shot',
             description:
                 'Recognize a still image from bytes or a file path. No camera, session or '
@@ -40,7 +38,7 @@ class const HomeView({super.key}) extends StatelessWidget {
             pageBuilder: (_) => const OneShotView(),
           ),
           _DemoTile(
-            icon: const PlatformIcon(PlatformIcons.slider),
+            icon: Icon(PlatformIcons.tune),
             title: 'Playground',
             description:
                 'Tune RecognitionLevel and the region-of-interest on a still image and compare '
@@ -48,7 +46,7 @@ class const HomeView({super.key}) extends StatelessWidget {
             pageBuilder: (_) => const PlaygroundView(),
           ),
           _DemoTile(
-            icon: const PlatformIcon(PlatformIcons.info),
+            icon: Icon(PlatformIcons.info),
             title: 'Under the hood',
             description:
                 'How text_sight links zero ML libraries on iOS, and the native engine behind '
@@ -74,12 +72,7 @@ class const _DemoTile({
       leading: icon,
       title: Text(title),
       subtitle: Text(description),
-      trailing: Icon(
-        context.platformIcon(
-          material: Icons.chevron_right,
-          cupertino: CupertinoIcons.right_chevron,
-        ),
-      ),
+      trailing: Icon(PlatformGlyphs.chevronForward),
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: pageBuilder)),
     ),
   );

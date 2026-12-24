@@ -15,8 +15,7 @@ final class const TextSightCapture({
   required final Size imageSize,
 
   /// Clockwise quarter turns that bring the analyzed frame upright. `0` for a still.
-  @Deprecated('TextSightView turns the preview itself. Removed in the next major.')
-  final int quarterTurns = 0,
+  @Deprecated('TextSightView turns the preview itself.') final int quarterTurns = 0,
 }) {
   /// Creates a capture.
   this;

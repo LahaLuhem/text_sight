@@ -1,13 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:tap_debouncer/tap_debouncer.dart';
 
 /// A [PlatformButton.icon] that locks itself while [onPressed] runs, showing a spinner and
 /// [busyLabel]. The lock lives here, so view models need no busy flag.
 class const AsyncIconActionButton({
   required final Future<void> Function() onPressed,
-  required final PlatformIcons idleIcon,
+  required final IconData idleIconData,
   required final String idleLabel,
   required final String busyLabel,
   super.key,
@@ -20,16 +19,17 @@ class const AsyncIconActionButton({
       onPressed: onTap ?? onPressed,
       emphasis: .high,
       isEnabled: onTap != null,
-      icon: onTap == null
-          ? const SizedBox(
+      icon: onTap != null
+          ? Icon(idleIconData)
+          : SizedBox(
               width: 16,
               height: 16,
               child: PlatformProgressIndicator(
-                materialProgressIndicatorData: MaterialProgressIndicatorData(strokeWidth: 2),
-                cupertinoProgressIndicatorData: CupertinoProgressIndicatorData(radius: 8),
+                semanticsLabel: busyLabel,
+                materialProgressIndicatorData: const MaterialProgressIndicatorData(strokeWidth: 2),
+                cupertinoProgressIndicatorData: const CupertinoProgressIndicatorData(radius: 8),
               ),
-            )
-          : PlatformIcon(idleIcon),
+            ),
       label: Text(onTap == null ? busyLabel : idleLabel),
     ),
   );

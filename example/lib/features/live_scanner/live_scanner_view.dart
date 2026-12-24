@@ -1,9 +1,6 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:pmvvm/mvvm_builder.widget.dart';
 import 'package:text_sight/text_sight.dart';
 
@@ -44,46 +41,30 @@ class const LiveScannerView({super.key}) extends StatelessWidget {
               },
             ),
           ),
-          .requesting => const Center(child: PlatformProgressIndicator()),
+          .requesting => const Center(
+            child: PlatformProgressIndicator(semanticsLabel: 'Requesting'),
+          ),
           .denied => _MessageView(
-            icon: Icon(
-              context.platformIcon(
-                material: Icons.no_photography_outlined,
-                cupertino: CupertinoIcons.camera_circle,
-              ),
-              size: 48,
-            ),
+            icon: Icon(ConstIcons.cameraPermission, size: 48),
             message: 'Camera permission is required to recognize text.',
             actionLabel: 'Allow access',
             onAction: viewModel.onRetryPressed,
           ),
           .permanentlyDenied => _MessageView(
-            icon: Icon(
-              context.platformIcon(
-                material: Icons.no_photography_outlined,
-                cupertino: CupertinoIcons.camera_circle,
-              ),
-              size: 48,
-            ),
+            icon: Icon(ConstIcons.cameraPermission, size: 48),
             message: 'Camera access is off. Enable it in Settings, then try again.',
             actionLabel: 'Try again',
             onAction: viewModel.onRetryPressed,
           ),
           .failed => _MessageView(
-            icon: Icon(
-              context.platformIcon(
-                material: Icons.error_outline,
-                cupertino: CupertinoIcons.exclamationmark_circle,
-              ),
-              size: 48,
-            ),
+            icon: Icon(PlatformIcons.error, size: 48),
             message: viewModel.failure,
             actionLabel: 'Retry',
             onAction: viewModel.onRetryPressed,
           ),
           // Swapping the scanner out also drops the stale overlay the view would keep painting.
           .paused => _MessageView(
-            icon: const PlatformIcon(PlatformIcons.pauseCircle, size: 48),
+            icon: Icon(PlatformGlyphs.pauseCircle, size: 48),
             message: viewModel.pauseMessage,
           ),
           .ready => _ScannerView(viewModel: viewModel),
@@ -165,7 +146,8 @@ class const _ScannerView({required final LiveScannerViewModel viewModel}) extend
                 );
               },
             ),
-            placeholderBuilder: (_) => const Center(child: PlatformProgressIndicator()),
+            placeholderBuilder: (_) =>
+                const Center(child: PlatformProgressIndicator(semanticsLabel: 'Loading')),
           ),
         ),
         Positioned(
@@ -185,9 +167,7 @@ class const _ScannerView({required final LiveScannerViewModel viewModel}) extend
                   return PlatformButton.icon(
                     onPressed: viewModel.onRecognitionToggled,
                     emphasis: .medium,
-                    icon: PlatformIcon(
-                      isRecognizing ? PlatformIcons.pauseFilled : PlatformIcons.playFilled,
-                    ),
+                    icon: Icon(isRecognizing ? PlatformIcons.pauseFill : PlatformIcons.playFill),
                     label: Text(isRecognizing ? 'Pause' : 'Resume'),
                   );
                 },
@@ -197,21 +177,14 @@ class const _ScannerView({required final LiveScannerViewModel viewModel}) extend
                 builder: (context, isTorchOn, _) => PlatformButton.icon(
                   onPressed: viewModel.onTorchToggled,
                   emphasis: .medium,
-                  icon: Icon(
-                    context.platformIcon(
-                      material: isTorchOn ? Icons.flash_on : Icons.flash_off,
-                      cupertino: isTorchOn
-                          ? CupertinoIcons.bolt_fill
-                          : CupertinoIcons.bolt_slash_fill,
-                    ),
-                  ),
+                  icon: Icon(isTorchOn ? PlatformIcons.flashFill : PlatformIcons.flashOffFill),
                   label: Text(isTorchOn ? 'On' : 'Off'),
                 ),
               ),
               ValueListenableBuilder(
                 valueListenable: viewModel.boxFitListenable,
-                child: const PlatformIcon(PlatformIcons.fullScreen),
-                builder: (context, boxFit, fullScreenIconWidget) => PlatformActionsMenu(
+                child: Icon(PlatformIcons.fullscreen),
+                builder: (context, boxFit, fullscreenIconWidget) => PlatformActionsMenu(
                   actions: {
                     for (final fit in BoxFit.values)
                       .normal(label: fit.name, onPressed: () => viewModel.onBoxFitSelected(fit)),
@@ -220,7 +193,7 @@ class const _ScannerView({required final LiveScannerViewModel viewModel}) extend
                   builder: (context, onPressed) => PlatformButton.icon(
                     onPressed: onPressed,
                     emphasis: .medium,
-                    icon: fullScreenIconWidget!,
+                    icon: fullscreenIconWidget!,
                     label: Text(boxFit.name),
                   ),
                 ),
@@ -231,7 +204,7 @@ class const _ScannerView({required final LiveScannerViewModel viewModel}) extend
                 builder: (context, _) => PlatformButton.iconOnly(
                   onPressed: viewModel.onScanBoxPressed,
                   emphasis: .medium,
-                  icon: const PlatformIcon(PlatformIcons.crop),
+                  icon: Icon(PlatformIcons.crop),
                   label: viewModel.controller.options.roi == null ? 'Scan box off' : 'Scan box on',
                 ),
               ),
@@ -369,9 +342,9 @@ class const _PreparingModel({required final String message, final double? progre
         spacing: 16,
         children: [
           if (progress == null)
-            const PlatformProgressIndicator()
+            const PlatformProgressIndicator(semanticsLabel: 'Loading')
           else
-            PlatformProgressBar(value: progress),
+            PlatformProgressBar(value: progress, semanticsLabel: '${progress * 100}% loaded'),
           Text(message, textAlign: .center),
         ],
       ),

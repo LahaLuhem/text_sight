@@ -1,9 +1,7 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
-import 'package:material_ui/material_ui.dart' show Icons, Theme;
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:platform_adaptive_widgets/platform_adaptive_widgets.dart';
-import 'package:platform_icons/platform_icons.dart';
 import 'package:pmvvm/mvvm_builder.widget.dart';
 
 import '/features/core/widgets/core_widgets.dart';
@@ -27,8 +25,8 @@ class const AboutView({super.key}) extends StatelessWidget {
                 'iOS. Here is how.',
           ),
           const Gap(16),
-          const _NuanceCard(
-            icon: PlatformIcon(PlatformIcons.checkMarkShield),
+          _NuanceCard(
+            icon: Icon(PlatformIcons.verified),
             title: 'Zero third-party ML on iOS',
             body:
                 'iOS uses Apple Vision, which ships with the system, so the iOS build links no '
@@ -37,8 +35,8 @@ class const AboutView({super.key}) extends StatelessWidget {
                 'enters your Dart dependencies.',
           ),
           const Gap(8),
-          const _NuanceCard(
-            icon: PlatformIcon(PlatformIcons.deviceMobile),
+          _NuanceCard(
+            icon: Icon(PlatformIcons.smartphone),
             title: 'A native engine per platform',
             body:
                 'iOS reads with Apple Vision: the Swift RecognizeTextRequest on iOS 18+, and the '
@@ -46,16 +44,16 @@ class const AboutView({super.key}) extends StatelessWidget {
                 'Recognition v2 (Latin). One Dart API drives both.',
           ),
           const Gap(8),
-          const _NuanceCard(
-            icon: PlatformIcon(PlatformIcons.fullScreen),
+          _NuanceCard(
+            icon: Icon(PlatformIcons.fullscreen),
             title: 'One coordinate contract',
             body:
                 'Boxes are fractions [0, 1] of the image, measured from the top left on both '
                 'platforms, so an overlay painter never checks which one it runs on.',
           ),
           const Gap(8),
-          const _NuanceCard(
-            icon: PlatformIcon(PlatformIcons.gaugeFilled),
+          _NuanceCard(
+            icon: Icon(PlatformIcons.gauge),
             title: 'Confidence, with a caveat',
             body:
                 'Both engines report a per-line confidence, but the numbers only mean something '
@@ -64,12 +62,7 @@ class const AboutView({super.key}) extends StatelessWidget {
           ),
           const Gap(8),
           _NuanceCard(
-            icon: Icon(
-              context.platformIcon(
-                material: Icons.swap_horiz,
-                cupertino: CupertinoIcons.arrow_right_arrow_left,
-              ),
-            ),
+            icon: Icon(PlatformGlyphs.arrowLeftArrowRight),
             title: 'Two drivers, one recognizer',
             body:
                 'The live camera (TextSightController + TextSightView) and the static one-shot '
