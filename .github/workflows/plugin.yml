@@ -60,19 +60,33 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v6
+      - uses: LahaLuhem/dartender/actions/lint@main
         with:
-          distribution: temurin
-          java-version: "17"
-          java-package: jdk
-          set-default: true
-      # detekt reads the Kotlin sources directly, so no Gradle or Android SDK.
-      - run: >-
-          curl -fsSL -o detekt-cli.jar
-          https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
-      - run: >-
-          java -jar detekt-cli.jar --build-upon-default-config --config android/detekt.yml
-          --input android/src --excludes '**/Messages.g.kt'
+          image: ghcr.io/lahaluhem/linterpol-jvm:latest
+          # No quotes around the glob, since detekt would get them too.
+          cmd: >-
+            detekt --build-upon-default-config --config android/detekt.yml --input android/src
+            --excludes **/Messages.g.kt
+
+  swiftlint:
+    name: SwiftLint
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: LahaLuhem/dartender/actions/lint@main
+        with:
+          image: ghcr.io/lahaluhem/linterpol:latest
+          cmd: swiftlint lint --strict --config ios/.swiftlint.yml
+      # Also after the plugin's lint fails, so both configs report.
+      - if: ${{ !cancelled() }}
+        uses: LahaLuhem/dartender/actions/lint@main
+        with:
+          image: ghcr.io/lahaluhem/linterpol:latest
+          cmd: swiftlint lint --strict --config example/ios/.swiftlint.yml
 
   kotlin-tests:
     name: Kotlin unit tests
@@ -114,7 +128,7 @@ jobs:
         run: "! grep -rEiI 'mlkit|googlemlkit|mlimage' example/ios"
 
   ios-tests:
-    name: iOS unit tests + SwiftLint
+    name: iOS unit tests
     needs: changes
     if: needs.changes.outputs.ios == 'true'
     runs-on: macos-latest
@@ -155,16 +169,6 @@ jobs:
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/RunnerTests.xcresult"
           | jq -r '"result=\(.result) total=\(.totalTestCount) passed=\(.passedTests)
           failed=\(.failedTests)", (.testFailures[]? | "FAILED \(.testName): \(.failureText)")'
-      - run: >-
-          curl -fsSL -o "$RUNNER_TEMP/swiftlint.zip"
-          https://github.com/realm/SwiftLint/releases/download/0.63.3/portable_swiftlint.zip
-      - run: unzip -oq "$RUNNER_TEMP/swiftlint.zip" -d "$RUNNER_TEMP/swiftlint"
-      - run: echo "$RUNNER_TEMP/swiftlint" >> "$GITHUB_PATH"
-      - id: swiftlint-plugin
-        run: swiftlint lint --strict --config ios/.swiftlint.yml
-      # Also after the plugin's lint fails, so both configs report.
-      - if: ${{ !cancelled() && steps.swiftlint-plugin.outcome != 'skipped' }}
-        run: swiftlint lint --strict --config example/ios/.swiftlint.yml
 
   bench-app:
     name: Analyze (benchmark/app)
@@ -185,6 +189,7 @@ jobs:
     needs:
       - changes
       - detekt
+      - swiftlint
       - kotlin-tests
       - ios-build
       - ios-tests
