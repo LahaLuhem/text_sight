@@ -29,7 +29,7 @@ dependencies:
   material_ui: ^1.14.0
   gap: ^3.1.0
   tap_debouncer: ^2.2.0
-  cupertino_icons: ^1.0.9 # iOS nav-bar back chevron glyph under PlatformApp
+  cupertino_icons: ^2.0.0 # iOS nav-bar back chevron glyph under PlatformApp
   cupertino_ui: ^1.1.8
 
 
