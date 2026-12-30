@@ -27,7 +27,7 @@ dependencies:
       url: https://github.com/LahaLuhem/platform_adaptive_widgets.git
       ref: "6f36995e376fce6c05796dcba875282f7058b15c"
   material_ui: ^1.14.0
-  gap: ^3.1.0
+  gap: ^3.1.1
   tap_debouncer: ^2.2.0
   cupertino_icons: ^1.0.9 # iOS nav-bar back chevron glyph under PlatformApp
   cupertino_ui: ^1.1.8
